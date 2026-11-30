@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 720px;
+    height: 1280px;
+    background: #0d120c;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    overflow: hidden;
+  }
+
+  .scene {
+    width: 720px;
+    height: 1280px !important;
+    position: relative;
+    background: #fcf8f2;
+    overflow: hidden;
+    display: none !important;
+  }
+
+  .scene.active {
+    display: flex !important;
+    flex-direction: column;
+  }
+
+  /* Universal luxury gold border frame */
+  .gold-luxury-frame {
+    position: absolute;
+    inset: 16px;
+    border: 1.5px solid rgba(197, 160, 89, 0.45);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .gold-inner-frame {
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(197, 160, 89, 0.25);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .gold-corner-ornament {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border: 2px solid #c5a059;
+    z-index: 11;
+  }
+  .gold-corner-ornament.tl { top: 22px; left: 22px; border-right: none; border-bottom: none; }
+  .gold-corner-ornament.tr { top: 22px; right: 22px; border-left: none; border-bottom: none; }
+  .gold-corner-ornament.bl { bottom: 22px; left: 22px; border-right: none; border-top: none; }
+  .gold-corner-ornament.br { bottom: 22px; right: 22px; border-left: none; border-top: none; }
+
+  /* ------------------------------------------------------------------
+     SCENE 1: COVER WITH SM LOGO
+  ------------------------------------------------------------------- */
+  #scene-cover .cover-bg {
+    position: absolute;
+    inset: 0;
+    background: url('assets/sage_green_embossed_cover.jpg') center/cover no-repeat;
+  }
+  #scene-cover .vertical-ribbon {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 356px;
+    width: 8px;
+    background: linear-gradient(180deg, #d4af37, #fff4cc, #aa771c, #fff4cc, #d4af37);
+    box-shadow: 0 0 14px rgba(212,175,55,0.8);
+  }
+  #scene-cover .seal-wrap {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 290px; height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  #scene-cover .seal-img {
+    width: 270px; height: 270px;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 35px rgba(0,0,0,0.6));
+  }
+  #scene-cover .tap-hint-pill {
+    margin-top: 15px;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid #c5a059;
+    border-radius: 20px;
+    padding: 6px 20px;
+    font-family: sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #43351f;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  }
+
+  /* ------------------------------------------------------------------
+     SCENE 2: HERO (COUPLE NAMES & PALACE FOUNTAIN)
+  ------------------------------------------------------------------- */
+  #scene-hero {
+    background: #faf6ee;
+  }
+  #scene-hero .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('assets/palace_courtyard_fountain.jpg') center/cover no-repeat;
+    opacity: 0.88;
+  }
+  #scene-hero .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, 
+      rgba(250,246,238,0.93) 0%, 
+      rgba(250,246,238,0.76) 42%, 
+      rgba(250,246,238,0.94) 85%, 
+      #faf6ee 100%);
+  }
+  #scene-hero .hero-content {
+    position: relative;
+    z-index: 5;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 65px 40px 50px;
+    text-align: center;
+  }
+  .ganesha-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .ganesha-header img {
+    width: 65px;
+    height: auto;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.18));
+  }
+  .shree-ganesh {
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: #7b6234;
+    font-weight: 700;
+  }
+  .invitation-quote {
+    font-size: 16px;
+    font-style: italic;
+    color: #554d44;
+    max-width: 520px;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+  .hero-names-box {
+    margin: 15px 0;
+  }
+  .hero-getting-married {
+    font-size: 17px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #8b7348;
+    margin-bottom: 14px;
+    font-family: sans-serif;
+    font-weight: 600;
+  }
+  .groom-title, .bride-title {
+    font-size: 46px;
+    font-style: italic;
+    font-weight: 700;
+    color: #24201c;
+    line-height: 1.15;
+    text-shadow: 0 2px 6px rgba(255,255,255,0.9);
+  }
+  .parentage {
+    font-size: 15px;
+    color: #655d52;
+    margin-top: 4px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .ampersand-sign {
+    font-size: 34px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #c5a059;
+    margin: 8px 0;
+    display: block;
+  }
+  .hero-footer-note {
+    background: rgba(255,255,255,0.9);
+    border: 1px solid rgba(197,160,89,0.45);
+    border-radius: 16px;
+    padding: 14px 28px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  }
+  .hero-footer-date {
+    font-size: 19px;
+    font-weight: 700;
+    color: #3b3223;
+    letter-spacing: 2px;
+  }
+  .hero-footer-loc {
+    font-size: 13px;
+    color: #726759;
+    margin-top: 4px;
+    letter-spacing: 1px;
+    font-family: sans-serif;
+    font-weight: 600;
+  }
+
+  /* ------------------------------------------------------------------
+     SCENE 3: SCRATCH TO REVEAL
+  ------------------------------------------------------------------- */
+  #scene-scratch-covered, #scene-scratch-revealed {
+    background: #f7f3ea;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 45px;
+    text-align: center;
+  }
+  .scratch-header-wrap {
+    margin-bottom: 25px;
+  }
+  .section-badge {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #937845;
+    font-family: sans-serif;
+    font-weight: 600;
+  }
+  .section-main-heading {
+    font-size: 36px;
+    font-style: italic;
+    color: #2b251e;
+    margin-top: 6px;
+  }
+  .scratch-card-box {
+    width: 580px;
+    height: 620px;
+    background: #ffffff;
+    border-radius: 28px;
+    border: 2px solid rgba(197,160,89,0.35);
+    box-shadow: 0 15px 45px rgba(92, 73, 40, 0.12);
+    position: relative;
+    padding: 35px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .scratch-card-box::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed rgba(197,160,89,0.4);
+    border-radius: 20px;
+    pointer-events: none;
+  }
+  .scratch-durga-header img {
+    width: 62px;
+    height: auto;
+  }
+  .durga-mantra {
+    font-size: 14px;
+    color: #705f42;
+    margin-top: 6px;
+    letter-spacing: 1px;
+    font-family: sans-serif;
+    font-weight: 600;
+  }
+  .revealed-date-headline {
+    font-size: 18px;
+    font-style: italic;
+    color: #8c7347;
+  }
+  .revealed-big-date {
+    font-size: 42px;
+    font-weight: 700;
+    color: #231d17;
+    margin: 8px 0;
+    letter-spacing: 1px;
+  }
+  .revealed-time-detail {
+    font-size: 19px;
+    color: #5d5140;
+    font-family: sans-serif;
+    font-weight: 500;
+  }
+  .revealed-venue-badge {
+    background: #faf4e8;
+    border: 1px solid #d4be88;
+    border-radius: 14px;
+    padding: 12px 24px;
+    margin-top: 15px;
+  }
+  .revealed-venue-badge .v-name {
+    font-size: 19px;
+    font-weight: 700;
+    color: #382c1b;
+  }
+  .revealed-venue-badge .v-sub {
+    font-size: 14px;
+    color: #72624d;
+    font-family: sans-serif;
+    margin-top: 3px;
+  }
+  .save-date-pill {
+    background: linear-gradient(135deg, #44543d, #2d3b28);
+    color: #ffffff;
+    font-family: sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    padding: 14px 40px;
+    border-radius: 30px;
+    box-shadow: 0 6px 18px rgba(45,59,40,0.3);
+  }
+
+  /* Unscratched heart overlay */
+  .heart-scratch-overlay {
+    position: absolute;
+    inset: 12px;
+    background: #fbf8f2;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+  }
+  .scratch-foil-heart {
+    width: 280px;
+    height: 260px;
+    background: linear-gradient(145deg, #748c6a, #4a5c43);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform: rotate(-45deg);
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .scratch-foil-heart::before {
+    content: '';
+    width: 280px; height: 260px;
+    position: absolute; top: -130px; left: 0;
+    border-radius: 50%; background: inherit;
+  }
+  .scratch-foil-heart::after {
+    content: '';
+    width: 280px; height: 260px;
+    position: absolute; top: 0; right: -130px;
+    border-radius: 50%; background: inherit;
+  }
+  .heart-label {
+    position: absolute;
+    z-index: 20;
+    text-align: center;
+    color: #ffffff;
+    pointer-events: none;
+  }
+  .heart-label .tap-icon {
+    font-size: 38px;
+    margin-bottom: 6px;
+  }
+  .heart-label .t-text {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-family: sans-serif;
+  }
+  .heart-label .s-sub {
+    font-size: 13px;
+    letter-spacing: 2px;
+    opacity: 0.9;
+    margin-top: 4px;
+    font-family: sans-serif;
+  }
+
+  /* ------------------------------------------------------------------
+     SCENE 4: MOMENTS OF LOVE
+  ------------------------------------------------------------------- */
+  #scene-moments {
+    background: #faf6ee;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    height: 100%;
+  }
+  .moments-header {
+    text-align: center;
+  }
+  .gallery-duo-cards {
+    display: flex;
+    gap: 18px;
+    margin: 5px 0;
+  }
+  .gallery-card {
+    flex: 1;
+    height: 380px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    border: 3px solid #ffffff;
+  }
+  .gallery-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .gallery-card .cap {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, transparent 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-style: italic;
+    padding: 20px 14px 10px;
+    text-align: center;
+  }
+  .moments-love-card {
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid rgba(197,160,89,0.4);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+    padding: 30px 24px;
+    text-align: center;
+  }
+  .moments-ornament {
+    color: #c5a059;
+    font-size: 20px;
+    letter-spacing: 6px;
+    margin-bottom: 8px;
+  }
+  .moments-love-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    color: #2c251c;
+    margin: 0 0 12px 0;
+    font-weight: 700;
+  }
+  .moments-love-quote {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    color: #6a5d4d;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+  }
+  .moments-date-badge {
+    display: inline-block;
+    background: #2b3a2a;
+    color: #f7e7c4;
+    padding: 8px 22px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-family: sans-serif;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  /* ------------------------------------------------------------------
+     SCENE 5: PROGRAM TIMELINE (STRICTLY FROM INVI1)
+  ------------------------------------------------------------------- */
+  #scene-timeline {
+    background: #fdfaf4;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+    height: 100%;
+  }
+  .timeline-header {
+    text-align: center;
+  }
+  .program-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .program-card {
+    background: #ffffff;
+    border: 1px solid rgba(197,160,89,0.3);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+  }
+  .program-card.wedding-day {
+    background: #faf4e8;
+    border: 2px solid #c5a059;
+    box-shadow: 0 8px 24px rgba(197,160,89,0.22);
+  }
+  .prog-date-badge {
+    width: 78px;
+    text-align: center;
+    border-right: 1.5px solid rgba(197,160,89,0.4);
+    padding-right: 12px;
+  }
+  .prog-date-badge .day-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c2419;
+  }
+  .prog-date-badge .month {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #8c7347;
+    font-family: sans-serif;
+    font-weight: 600;
+  }
+  .prog-info {
+    flex: 1;
+    text-align: left;
+  }
+  .prog-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #2b2319;
+  }
+  .prog-time {
+    font-size: 13px;
+    color: #72624d;
+    font-family: sans-serif;
+    margin-top: 3px;
+  }
+
+  /* ------------------------------------------------------------------
+     SCENE 6: VENUE & QR CODE
+  ------------------------------------------------------------------- */
+  #scene-venue {
+    background: #faf6ee;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    height: 100%;
+    text-align: center;
+  }
+  .venue-main-card {
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1.5px solid rgba(197,160,89,0.35);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.07);
+    padding: 35px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .venue-title-badge {
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #947b4a;
+    font-family: sans-serif;
+    font-weight: 600;
+  }
+  .venue-building-name {
+    font-size: 36px;
+    font-weight: 700;
+    color: #221c16;
+    margin: 10px 0 6px;
+  }
+  .venue-full-address {
+    font-size: 17px;
+    color: #655848;
+    line-height: 1.5;
+  }
+  .venue-qr-row {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: #fbf8f2;
+    border: 1px solid #e5d7ba;
+    border-radius: 16px;
+    padding: 16px 24px;
+  }
+  .venue-qr-row img {
+    width: 105px; height: 105px;
+    border-radius: 10px;
+    border: 1px solid #d4c29c;
+  }
+  .qr-desc {
+    text-align: left;
+  }
+  .qr-desc .t {
+    font-size: 17px;
+    font-weight: 700;
+    color: #2d2419;
+  }
+  .qr-desc .d {
+    font-size: 13px;
+    color: #72624d;
+    font-family: sans-serif;
+    margin-top: 4px;
+  }
+
+  /* ------------------------------------------------------------------
+     SCENE 7: FAMILY BLESSINGS (FROM INVI1)
+  ------------------------------------------------------------------- */
+  #scene-blessings {
+    background: #faf6ee;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+    height: 100%;
+    text-align: center;
+  }
+  .blessings-card {
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1.5px solid rgba(197,160,89,0.35);
+    padding: 32px 26px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .blessings-quote {
+    font-size: 16px;
+    font-style: italic;
+    color: #554837;
+    line-height: 1.6;
+  }
+  .blessings-divider {
+    border-top: 1px dashed #d5c49b;
+    margin: 4px 0;
+  }
+  .blessings-head {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #8c7546;
+    text-transform: uppercase;
+    font-family: sans-serif;
+    font-weight: 700;
+  }
+  .blessings-body {
+    font-size: 14px;
+    color: #5c5040;
+    line-height: 1.5;
+  }
+  .blessings-body strong {
+    color: #292015;
+    font-size: 15px;
+  }
+  .rsvp-contacts-pill {
+    background: #faf4e8;
+    border: 1px solid #c5a059;
+    border-radius: 20px;
+    padding: 12px 24px;
+    font-family: sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #3b2c1a;
+    letter-spacing: 1px;
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- SCENE 1: COVER WITH MS LOGO -->
+  <div class="scene" id="scene-cover">
+    <div class="cover-bg"></div>
+    <div class="vertical-ribbon"></div>
+    <div class="seal-wrap">
+      <img src="assets/sm_wax_seal.png" class="seal-img" alt="MS Royal Monogram Seal">
+      <div class="tap-hint-pill"><span style="margin-right:4px;">▶</span> TAP TO OPEN</div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: HERO -->
+  <div class="scene" id="scene-hero">
+    <div class="gold-luxury-frame"></div>
+    <div class="gold-inner-frame"></div>
+    <div class="gold-corner-ornament tl"></div>
+    <div class="gold-corner-ornament tr"></div>
+    <div class="gold-corner-ornament bl"></div>
+    <div class="gold-corner-ornament br"></div>
+
+    <div class="hero-bg"></div>
+    <div class="hero-scrim"></div>
+
+    <div class="hero-content">
+      <div class="ganesha-header">
+        <img src="assets/ganesha_icon.png" alt="Lord Ganesha">
+        <div class="shree-ganesh" style="white-space:nowrap; letter-spacing:2px; font-size:18px;">॥ श्री गणेशाय नमः ॥ जय माता दी ॥</div>
+        <p class="invitation-quote">
+          Together with our families, we invite you to share in the joy and blessings of our children's wedding celebration of Munna &amp; Shreya.
+        </p>
+      </div>
+
+      <div class="hero-names-box">
+        <div class="hero-getting-married">Wedding Invitation</div>
+        
+        <div class="groom-title">Ch. Purushottam <span style="font-size:0.75em; font-weight:400;">(Munna)</span></div>
+        <div class="parentage">Elder son of Sri Challa Pydiraju (Late)<br>&amp; Smt. Ch. Achiyamma</div>
+        
+        <span class="ampersand-sign">&</span>
+        
+        <div class="bride-title">Shreya Singh</div>
+        <div class="parentage">Daughter of Smt. Laxmi Singh &amp; Shri Harendra Pratap Singh<br><span style="font-size:0.85em; opacity:0.9;">(Grand D/o Late Smt. Sita Devi &amp; Late Shri Ram Singh)</span></div>
+      </div>
+
+      <div class="hero-footer-note">
+        <div class="hero-footer-date">DECEMBER 11, 2026</div>
+        <div class="hero-footer-loc">VARALAKSHMI NIVAS • VIZIANAGARAM</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3A: SCRATCH COVERED -->
+  <div class="scene" id="scene-scratch-covered">
+    <div class="gold-luxury-frame"></div>
+    <div class="gold-inner-frame"></div>
+    <div class="scratch-header-wrap">
+      <div class="section-badge">Interactive Invitation</div>
+      <h2 class="section-main-heading">Scratch to Reveal</h2>
+    </div>
+
+    <div class="scratch-card-box">
+      <div class="heart-scratch-overlay">
+        <div class="scratch-foil-heart"></div>
+        <div class="heart-label">
+          <div class="tap-icon">✨</div>
+          <div class="t-text">RUB TO REVEAL</div>
+          <div class="s-sub">OUR WEDDING DATE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3B: SCRATCH REVEALED -->
+  <div class="scene" id="scene-scratch-revealed">
+    <div class="gold-luxury-frame"></div>
+    <div class="gold-inner-frame"></div>
+    <div class="scratch-header-wrap">
+      <div class="section-badge">Save The Auspicious Date</div>
+      <h2 class="section-main-heading">You're Invited!</h2>
+    </div>
+
+    <div class="scratch-card-box">
+      <div class="scratch-durga-header">
+        <img src="assets/durga_icon.png" alt="Durga Mata">
+        <div class="durga-mantra">॥ जय माता दी ॥</div>
+      </div>
+
+      <div class="scratch-revealed-body">
+        <div class="revealed-date-headline">Our Forever Begins</div>
+        <div class="revealed-big-date">December 11, 2026</div>
+        <div class="revealed-time-detail">Friday • Welcome of Barat 7:30 PM</div>
+
+        <div class="revealed-venue-badge">
+          <div class="v-name">Varalakshmi Nivas</div>
+          <div class="v-sub">KVR Estates, Gollalapeta, Vizianagaram</div>
+        </div>
+      </div>
+
+      <div class="save-date-pill">SAVE THE DATE</div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: PROGRAM TIMELINE -->
+  <div class="scene" id="scene-timeline">
+    <div class="gold-luxury-frame"></div>
+    <div class="gold-inner-frame"></div>
+
+    <div class="timeline-header">
+      <div class="section-badge">Auspicious Ceremonies</div>
+      <h2 class="section-main-heading">Programme</h2>
+    </div>
+
+    <div class="program-list">
+      <div class="program-card">
+        <div class="prog-date-badge">
+          <div class="day-num">09</div>
+          <div class="month">Dec</div>
+        </div>
+        <div class="prog-info">
+          <div class="prog-title">Mehendi Night</div>
+          <div class="prog-time">Wednesday • 6:00 PM • Auspicious Henna &amp; Music</div>
+        </div>
+        <img src="assets/thumb_mehendi.jpg" alt="Mehendi" style="width:52px; height:52px; border-radius:10px; object-fit:cover; border:1.5px solid #c5a059;">
+      </div>
+
+      <div class="program-card">
+        <div class="prog-date-badge">
+          <div class="day-num">10</div>
+          <div class="month">Dec</div>
+        </div>
+        <div class="prog-info">
+          <div class="prog-title">Haldi Ceremony</div>
+          <div class="prog-time">Thursday • 8:00 AM • Turmeric Blessings</div>
+        </div>
+        <img src="assets/thumb_haldi.jpg" alt="Haldi" style="width:52px; height:52px; border-radius:10px; object-fit:cover; border:1.5px solid #c5a059;">
+      </div>
+
+      <div class="program-card">
+        <div class="prog-date-badge">
+          <div class="day-num">10</div>
+          <div class="month">Dec</div>
+        </div>
+        <div class="prog-info">
+          <div class="prog-title">Sangeet &amp; Engagement Night</div>
+          <div class="prog-time">Thursday • 6:00 PM • Dance &amp; Celebration</div>
+        </div>
+        <img src="assets/thumb_sangeet.jpg" alt="Sangeet" style="width:52px; height:52px; border-radius:10px; object-fit:cover; border:1.5px solid #c5a059;">
+      </div>
+
+      <div class="program-card wedding-day">
+        <div class="prog-date-badge">
+          <div class="day-num">11</div>
+          <div class="month">Dec</div>
+        </div>
+        <div class="prog-info">
+          <div class="prog-title">Welcome of Barat &amp; Dinner</div>
+          <div class="prog-time">Friday • Welcome: 7:30 PM • Dinner: 8:00 PM</div>
+        </div>
+        <img src="assets/wedding_decor.jpg" alt="Wedding Day" style="width:52px; height:52px; border-radius:10px; object-fit:cover; border:1.5px solid #c5a059;">
+      </div>
+
+      <div class="program-card">
+        <div class="prog-date-badge">
+          <div class="day-num">12</div>
+          <div class="month">Dec</div>
+        </div>
+        <div class="prog-info">
+          <div class="prog-title">Vidai Ceremony</div>
+          <div class="prog-time">Saturday • 6:00 AM • Sacred Send-off</div>
+        </div>
+      </div>
+
+      <div class="program-card" style="border:1.5px solid #1a4f8b; background:rgba(255,255,255,0.92);">
+        <div class="prog-date-badge" style="background:linear-gradient(135deg, #1a4f8b, #0d2b50); color:#fff;">
+          <div class="day-num">13</div>
+          <div class="month">Dec</div>
+        </div>
+        <div class="prog-info">
+          <div class="prog-title" style="color:#1a3a5c;">Wedding Reception</div>
+          <div class="prog-time">Sunday • 12:00 PM • Chemist Conventions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 6: VENUE & QR CODE -->
+  <div class="scene" id="scene-venue">
+    <div class="gold-luxury-frame"></div>
+    <div class="gold-inner-frame"></div>
+
+    <div class="venue-main-card">
+      <div class="venue-title-badge">-: Venue :-</div>
+      <h2 class="venue-building-name">VARALAKSHMI NIVAS</h2>
+      <p class="venue-full-address">
+        KVR Estates, Gollalapeta, Vizianagaram.
+      </p>
+
+      <div class="venue-qr-row">
+        <img src="assets/venue_qr.png" alt="Scan for Location">
+        <div class="qr-desc">
+          <div class="t">Scan for Location</div>
+          <div class="d">Direct GPS directions to Varalakshmi Nivas via Google Maps</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 7: CELEBRATION & WELCOME -->
+  <div class="scene" id="scene-blessings">
+    <div class="gold-luxury-frame"></div>
+    <div class="gold-inner-frame"></div>
+
+    <div class="timeline-header">
+      <div class="section-badge">Warmly Invited</div>
+      <h2 class="section-main-heading">Munna &amp; Shreya</h2>
+    </div>
+
+    <div class="blessings-card" style="text-align:center;">
+      <div style="font-size:36px; margin-bottom:12px;">💍</div>
+      <div class="blessings-head" style="font-size:16px; letter-spacing:2px; color:#d4af37;">Beginning of Forever</div>
+      <div class="blessings-body" style="font-size:15px; margin-top:10px; color:#eddab3; line-height:1.7;">
+        <strong>Friday, December 11, 2026</strong><br>
+        Varalakshmi Nivas, Gollalapeta<br>
+        Vizianagaram, Andhra Pradesh
+      </div>
+
+      <div class="blessings-divider"></div>
+
+      <div style="font-size:13px; color:#d4af37; font-family:'Montserrat',sans-serif; letter-spacing:1px; text-transform:uppercase; font-weight:600;">
+        With Love &amp; Gratitude
+      </div>
+      <div style="font-size:14px; color:#fdfaf3; margin-top:6px; font-style:italic;">
+        From the Challa &amp; Singh Families
+      </div>
+    </div>
+
+    <div style="font-size:14px; color:#e8be66; font-style:italic; margin-top:10px;">
+      We eagerly look forward to celebrating with you! ✨
+    </div>
+  </div>
+
+</body>
+</html>

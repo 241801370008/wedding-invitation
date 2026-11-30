@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Wedding Invitation | Ch. Purushottam (Munna) & Shreya Singh</title>
+  
+  <!-- Meta tags for social preview (WhatsApp, Facebook, etc.) -->
+  <meta property="og:title" content="Wedding Invitation: Ch. Purushottam (Munna) & Shreya Singh">
+  <meta property="og:description" content="We joyfully invite you to celebrate our wedding on December 11, 2026 at Varalakshmi Nivas, Vizianagaram.">
+  <meta property="og:image" content="assets/palace_courtyard_fountain.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mobile-frame-mode">
+
+  <!-- Desktop Controls Bar -->
+  <header class="desktop-bar">
+    <div class="desktop-bar-left">
+      <span class="desktop-title"><i class="fa-solid fa-heart"></i> Munna & Shreya's Wedding Invitation</span>
+    </div>
+    <div class="desktop-bar-right">
+      <button id="viewToggleBtn" class="desktop-toggle-btn" title="Toggle Phone Mockup / Full Screen">
+        <i class="fa-solid fa-mobile-screen"></i> <span id="viewToggleText">Full Screen Mode</span>
+      </button>
+      <button id="desktopMuteBtn" class="desktop-toggle-btn">
+        <i class="fa-solid fa-music"></i> <span id="desktopMusicText">Play Music</span>
+      </button>
+      <button id="whatsappShareBtn" class="desktop-toggle-btn share-btn">
+        <i class="fa-brands fa-whatsapp"></i> Share on WhatsApp
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Viewport / Phone Frame Container -->
+  <div class="app-viewport-wrapper">
+    <div class="phone-mockup-frame" id="phoneContainer">
+
+      <!-- Interactive Gatefold Envelope Cover Overlay -->
+      <div class="envelope-gatefold-overlay" id="envelopeCover">
+        <!-- Left Door -->
+        <div class="gate-door gate-door-left">
+          <div class="gate-texture"></div>
+          <div class="gate-gold-trim"></div>
+          <div class="gate-corner-emboss top-left"></div>
+          <div class="gate-corner-emboss bottom-left"></div>
+        </div>
+
+        <!-- Right Door -->
+        <div class="gate-door gate-door-right">
+          <div class="gate-texture"></div>
+          <div class="gate-gold-trim"></div>
+          <div class="gate-corner-emboss top-right"></div>
+          <div class="gate-corner-emboss bottom-right"></div>
+        </div>
+
+        <!-- Center Ribbon Seam -->
+        <div class="vertical-ribbon"></div>
+
+        <!-- Center Gold Wax / Filigree Seal with Royal MS Logo -->
+        <div class="center-seal-wrapper" id="openSealBtn" role="button" aria-label="Tap to Open Invitation">
+          <div class="seal-glow-pulse"></div>
+          
+          <!-- Royal MS Logo in Middle -->
+          <div class="seal-gold-frame" style="width:230px; height:230px; display:flex; align-items:center; justify-content:center;">
+            <img src="assets/sm_wax_seal.png" alt="Royal MS Wedding Monogram Seal" class="seal-frame-img" style="width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 14px 30px rgba(0,0,0,0.6));">
+          </div>
+
+          <!-- Tap to Open Pill Below Logo -->
+          <div class="tap-hint-pill" id="openSealPill">
+            <span class="play-arrow">▶</span> TAP TO OPEN
+          </div>
+
+          <button id="directVideoBtn" class="direct-video-btn" style="margin-top:10px; background:rgba(20,28,20,0.7); backdrop-filter:blur(6px); color:#eddab3; border:1px solid rgba(212,175,55,0.45); border-radius:18px; padding:5px 16px; font-family:'Montserrat',sans-serif; font-size:10px; letter-spacing:1.5px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px; transition:all 0.25s ease;">
+            <i class="fa-solid fa-film" style="color:#e8be66;"></i> Watch Full Video
+          </button>
+        </div>
+
+        <!-- Bottom Language Selector in Cover -->
+        <div class="cover-bottom-bar">
+          <div class="cover-lang-pill">
+            <i class="fa-solid fa-globe"></i> English
+          </div>
+        </div>
+      </div>
+
+      <!-- Silk Curtains Parting Layer -->
+      <div class="silk-curtains-container" id="silkCurtains">
+        <div class="curtain-panel curtain-left"></div>
+        <div class="curtain-panel curtain-right"></div>
+        <div class="curtain-valance-top"></div>
+      </div>
+
+      <!-- Floating Sound & Video Toggle Buttons -->
+      <button class="floating-music-btn" id="floatingMusicBtn" title="Play / Pause Wedding Melody">
+        <div class="music-wave-disc">
+          <i class="fa-solid fa-music music-note-icon"></i>
+          <span class="music-ripple"></span>
+        </div>
+      </button>
+
+      <button class="floating-video-btn" id="floatingVideoBtn" title="Play Full Video Invitation" style="position:fixed; top:20px; right:74px; z-index:400; background:linear-gradient(135deg, #d4af37, #996e1d); color:#fff; border:none; border-radius:30px; padding:7px 14px; font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:1px; cursor:pointer; display:flex; align-items:center; gap:6px; box-shadow:0 4px 15px rgba(0,0,0,0.25); border:1px solid #ffe9b5; text-transform:uppercase;">
+        <i class="fa-solid fa-circle-play" style="font-size:13px;"></i>
+        <span>Video Reel</span>
+      </button>
+
+      <!-- Scrollable Wedding Content Card -->
+      <main class="invitation-scroll-content" id="scrollContent">
+
+        <!-- SECTION 1: ROYAL PALACE FOUNTAIN HERO -->
+        <section class="section-hero">
+          <div class="hero-bg-container">
+            <img src="assets/palace_courtyard_fountain.jpg" alt="Palace Courtyard Wedding Setting" class="hero-bg-image">
+            <div class="hero-gradient-overlay"></div>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-header-badge">
+              <span class="hero-ornament-heart">❤</span>
+              <p class="hero-subtitle" style="white-space:nowrap; letter-spacing:1.5px; font-weight:600; font-family:'Montserrat',sans-serif; font-size:0.82rem; color:#8c7546;">॥ Shree Ganeshaya Namah ॥ Jai Mata Di ॥</p>
+              <div class="hero-ornament-line"></div>
+            </div>
+
+            <!-- Groom Profile -->
+            <div class="hero-couple-block groom-block">
+              <h1 class="couple-name groom-name">Ch. Purushottam <span style="font-size:0.75em; font-weight:400;">(Munna)</span></h1>
+              <p class="couple-parentage">Elder son of Sri Challa Pydiraju (Late)<br>&amp; Smt. Ch. Achiyamma</p>
+            </div>
+
+            <!-- Ampersand -->
+            <div class="hero-ampersand-wrapper">
+              <span class="hero-ampersand">&</span>
+            </div>
+
+            <!-- Bride Profile -->
+            <div class="hero-couple-block bride-block">
+              <h1 class="couple-name bride-name">Shreya Singh</h1>
+              <p class="couple-parentage">Daughter of Smt. Laxmi Singh &amp; Shri Harendra Pratap Singh<br><span style="font-size:0.85em; opacity:0.9;">(Grand D/o Late Smt. Sita Devi &amp; Late Shri Ram Singh)</span></p>
+            </div>
+
+            <div class="hero-scroll-hint">
+              <span>Scroll to Celebrate</span>
+              <i class="fa-solid fa-chevron-down bounce"></i>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: WELCOME & BLESSING NOTE -->
+        <section class="section-welcome">
+          <div class="card-paper-container">
+            <div class="gold-corner tl"></div>
+            <div class="gold-corner tr"></div>
+            <div class="gold-corner bl"></div>
+            <div class="gold-corner br"></div>
+
+            <div class="mandala-accent top"></div>
+            <p class="welcome-text">
+              <strong>॥ सर्वमंगल मांगल्ये शिवे सर्वार्थ साधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥</strong><br><br>
+              Together with our families, we invite you to share in the joy and blessings of our children's wedding celebration of <strong>Munna</strong> &amp; <strong>Shreya</strong>.
+            </p>
+            <div class="welcome-hearts">🤍 ✨ 🤍</div>
+            <div class="mandala-accent bottom"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE SCRATCH TO REVEAL -->
+        <section class="section-scratch">
+          <div class="section-header">
+            <h2 class="script-title">Scratch to Reveal</h2>
+            <div class="divider-ornament">
+              <span></span><i>❦</i><span></span>
+            </div>
+            <p class="scratch-instruction">Rub your finger or mouse over the heart to uncover our big date!</p>
+          </div>
+
+          <div class="scratch-card-wrapper">
+            <!-- Hidden Revealed Content Underneath -->
+            <div class="scratch-revealed-card" id="revealedDateCard">
+              <div class="revealed-sparkle-bg"></div>
+              <p class="revealed-header">Our forever begins</p>
+              <h3 class="revealed-invited">You're Invited!</h3>
+              
+              <div class="revealed-date-box">
+                <span class="revealed-month-day">December 11, 2026</span>
+                <span class="revealed-day-time">Friday • 7:30 PM IST</span>
+              </div>
+
+              <div class="revealed-venue-micro">
+                <i class="fa-solid fa-location-dot"></i> Varalakshmi Nivas, Vizianagaram
+              </div>
+
+              <button class="save-the-date-btn" id="saveTheDateBtn">
+                <i class="fa-solid fa-calendar-check"></i> SAVE THE DATE
+              </button>
+            </div>
+
+            <!-- Scratch Canvas Layer on Top -->
+            <canvas id="scratchCanvas" width="300" height="280" class="scratch-canvas"></canvas>
+          </div>
+
+          <!-- Confetti / Success Notification -->
+          <div class="scratch-success-msg" id="scratchSuccessMsg">
+            <i class="fa-solid fa-star"></i> Revealed! We cannot wait to celebrate with you! <i class="fa-solid fa-star"></i>
+          </div>
+
+          <!-- Live Wedding Countdown Timer ("How Many Days Left") -->
+          <div class="countdown-widget-wrapper" style="margin-top:22px; text-align:center;">
+            <p style="font-family:'Montserrat',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#8c7546; font-weight:700; margin-bottom:12px;">
+              <i class="fa-regular fa-hourglass-half" style="color:#d4af37;"></i> Countdown to The Big Day
+            </p>
+            <div class="countdown-grid">
+              <div class="countdown-unit">
+                <div class="countdown-card">
+                  <span class="countdown-number" id="cdDays">00</span>
+                </div>
+                <span class="countdown-label">Days</span>
+              </div>
+              <div class="countdown-unit">
+                <div class="countdown-card">
+                  <span class="countdown-number" id="cdHours">00</span>
+                </div>
+                <span class="countdown-label">Hours</span>
+              </div>
+              <div class="countdown-unit">
+                <div class="countdown-card">
+                  <span class="countdown-number" id="cdMinutes">00</span>
+                </div>
+                <span class="countdown-label">Mins</span>
+              </div>
+              <div class="countdown-unit">
+                <div class="countdown-card">
+                  <span class="countdown-number" id="cdSeconds">00</span>
+                </div>
+                <span class="countdown-label">Secs</span>
+              </div>
+            </div>
+            <p style="font-size:12px; color:#7d6a4c; margin-top:10px; font-style:italic;">
+              Until Friday, December 11, 2026 • 7:30 PM IST
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 6: PROGRAM TIMELINE -->
+        <section class="section-timeline">
+          <div class="section-header">
+            <i class="fa-solid fa-champagne-glasses section-icon"></i>
+            <h2 class="script-title">Program Timeline</h2>
+            <div class="divider-ornament">
+              <span></span><i>❧</i><span></span>
+            </div>
+          </div>
+
+          <div class="timeline-tree">
+            <!-- Timeline Item 1: Mehendi -->
+            <div class="timeline-item">
+              <div class="timeline-node"></div>
+              <div class="timeline-content-card">
+                <div class="timeline-card-body">
+                  <div class="timeline-card-info">
+                    <span class="timeline-badge" style="background:#eaf0df; color:#4a5927;">Wednesday, Dec 9</span>
+                    <h4 class="timeline-event-title">Mehendi Night</h4>
+                    <p class="timeline-time"><i class="fa-regular fa-clock"></i> 6:00 PM</p>
+                    <p class="timeline-desc">Intricate henna, auspicious songs &amp; festive family joy.</p>
+                  </div>
+                  <div class="timeline-event-thumb" onclick="openColourStory('mehendi')" title="Tap to view Mehendi Colour Story">
+                    <img src="assets/thumb_mehendi.jpg" alt="Mehendi Event Setup">
+                    <span class="thumb-pill"><i class="fa-solid fa-palette"></i> Theme</span>
+                  </div>
+                </div>
+                <!-- Colour Palette Row from PDF -->
+                <div class="timeline-palette-row">
+                  <span class="timeline-palette-theme">Theme: Botanical • Fresh • Festive</span>
+                  <div class="timeline-swatches" onclick="openColourStory('mehendi')" title="Mehendi Palette: Sage, Pistachio, Mint, Soft Leaf & Gold">
+                    <span class="timeline-swatch-dot" style="background:#65733d;" title="Sage Green"></span>
+                    <span class="timeline-swatch-dot" style="background:#b9c78d;" title="Pistachio Green"></span>
+                    <span class="timeline-swatch-dot" style="background:#8aa697;" title="Mint Green"></span>
+                    <span class="timeline-swatch-dot" style="background:#b9c69c;" title="Soft Leaf Green"></span>
+                    <span class="timeline-swatch-dot" style="background:linear-gradient(135deg, #e1c283, #c5a059);" title="Gold Accents"></span>
+                  </div>
+                  <button class="timeline-story-link" onclick="openColourStory('mehendi')">
+                    <i class="fa-regular fa-eye"></i> Dress Code
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Item 2: Haldi -->
+            <div class="timeline-item">
+              <div class="timeline-node"></div>
+              <div class="timeline-content-card">
+                <div class="timeline-card-body">
+                  <div class="timeline-card-info">
+                    <span class="timeline-badge" style="background:#fef5df; color:#9c6b12;">Thursday, Dec 10</span>
+                    <h4 class="timeline-event-title">Haldi Ceremony</h4>
+                    <p class="timeline-time"><i class="fa-regular fa-clock"></i> 8:00 AM</p>
+                    <p class="timeline-desc">Sacred golden turmeric blessings with loved ones.</p>
+                  </div>
+                  <div class="timeline-event-thumb" onclick="openColourStory('haldi')" title="Tap to view Haldi Colour Story">
+                    <img src="assets/thumb_haldi.jpg" alt="Haldi Event Setup">
+                    <span class="thumb-pill"><i class="fa-solid fa-palette"></i> Theme</span>
+                  </div>
+                </div>
+                <!-- Colour Palette Row from PDF -->
+                <div class="timeline-palette-row">
+                  <span class="timeline-palette-theme" style="color:#b26b14;">Theme: Bright • Joyful • Festive</span>
+                  <div class="timeline-swatches" onclick="openColourStory('haldi')" title="Haldi Palette: Soft Orange, Lemon Yellow, Peach, Light Peach & Pastel Yellow">
+                    <span class="timeline-swatch-dot" style="background:#f69c4c;" title="Soft Orange"></span>
+                    <span class="timeline-swatch-dot" style="background:#f7d666;" title="Lemon Yellow"></span>
+                    <span class="timeline-swatch-dot" style="background:#f7ae85;" title="Peach"></span>
+                    <span class="timeline-swatch-dot" style="background:#f9c9b4;" title="Light Peach"></span>
+                    <span class="timeline-swatch-dot" style="background:#fde3af;" title="Pastel Yellow"></span>
+                  </div>
+                  <button class="timeline-story-link" onclick="openColourStory('haldi')">
+                    <i class="fa-regular fa-eye"></i> Dress Code
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Item 3: Sangeet & Engagement -->
+            <div class="timeline-item">
+              <div class="timeline-node"></div>
+              <div class="timeline-content-card">
+                <div class="timeline-card-body">
+                  <div class="timeline-card-info">
+                    <span class="timeline-badge" style="background:#eaf2f8; color:#2d587b;">Thursday, Dec 10</span>
+                    <h4 class="timeline-event-title">Sangeet &amp; Engagement</h4>
+                    <p class="timeline-time"><i class="fa-regular fa-clock"></i> 6:00 PM</p>
+                    <p class="timeline-desc">Glittering musical celebration, dance &amp; rings exchange.</p>
+                  </div>
+                  <div class="timeline-event-thumb" onclick="openColourStory('sangeet')" title="Tap to view Sangeet Colour Story">
+                    <img src="assets/thumb_sangeet.jpg" alt="Sangeet & Engagement Setup">
+                    <span class="thumb-pill"><i class="fa-solid fa-palette"></i> Theme</span>
+                  </div>
+                </div>
+                <!-- Colour Palette Row from PDF -->
+                <div class="timeline-palette-row">
+                  <span class="timeline-palette-theme" style="color:#346187;">Theme: Moonlit • Regal • Dreamy</span>
+                  <div class="timeline-swatches" onclick="openColourStory('sangeet')" title="Sangeet Palette: Powder Blue, Steel Blue, Dusty Blue, Pearl & Crystal Shimmer">
+                    <span class="timeline-swatch-dot" style="background:#8daecc;" title="Powder Blue"></span>
+                    <span class="timeline-swatch-dot" style="background:#6c87a1;" title="Steel Blue"></span>
+                    <span class="timeline-swatch-dot" style="background:#5885a6;" title="Dusty Blue"></span>
+                    <span class="timeline-swatch-dot" style="background:#e6ebef;" title="Pearl Shimmer"></span>
+                    <span class="timeline-swatch-dot" style="background:linear-gradient(135deg, #a6c2d2, #d1e4ee);" title="Crystal Shimmer"></span>
+                  </div>
+                  <button class="timeline-story-link" onclick="openColourStory('sangeet')">
+                    <i class="fa-regular fa-eye"></i> Dress Code
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Item 4: Wedding Day -->
+            <div class="timeline-item highlight">
+              <div class="timeline-node"></div>
+              <div class="timeline-content-card">
+                <div class="timeline-card-body">
+                  <div class="timeline-card-info">
+                    <span class="timeline-badge wedding-badge">Friday, Dec 11 • Wedding Day</span>
+                    <h4 class="timeline-event-title">Welcome of Barat &amp; Dinner</h4>
+                    <p class="timeline-time"><i class="fa-regular fa-clock"></i> Barat: 7:30 PM • Dinner: 8:00 PM</p>
+                    <p class="timeline-desc">Sacred wedding muhurtham rituals followed by grand feast celebration.</p>
+                  </div>
+                  <div class="timeline-event-thumb">
+                    <img src="assets/wedding_decor.jpg" alt="Wedding Day Mandap Setup">
+                    <span class="thumb-pill"><i class="fa-solid fa-crown"></i> Royal</span>
+                  </div>
+                </div>
+                <div class="timeline-palette-row">
+                  <span class="timeline-palette-theme" style="color:#8c6d23;">Theme: Royal • Traditional Indian</span>
+                  <div class="timeline-swatches" title="Wedding Palette: Royal Crimson, Antique Gold, Ivory & Emerald">
+                    <span class="timeline-swatch-dot" style="background:#8b1b2f;" title="Royal Crimson"></span>
+                    <span class="timeline-swatch-dot" style="background:linear-gradient(135deg, #d4af37, #b8860b);" title="Antique Gold"></span>
+                    <span class="timeline-swatch-dot" style="background:#fcf8f0;" title="Ivory Cream"></span>
+                    <span class="timeline-swatch-dot" style="background:#274c36;" title="Emerald Green"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Item 5: Vidai -->
+            <div class="timeline-item">
+              <div class="timeline-node"></div>
+              <div class="timeline-content-card">
+                <div class="timeline-card-body">
+                  <div class="timeline-card-info">
+                    <span class="timeline-badge">Saturday, Dec 12</span>
+                    <h4 class="timeline-event-title">Vidai Ceremony</h4>
+                    <p class="timeline-time"><i class="fa-regular fa-clock"></i> 6:00 AM</p>
+                    <p class="timeline-desc">Auspicious blessings as the newlyweds embark on their golden journey together.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Item 6: Reception -->
+            <div class="timeline-item highlight">
+              <div class="timeline-node" style="background:#d4af37; border-color:#8c6d23;"></div>
+              <div class="timeline-content-card" style="border:1.5px solid rgba(212,175,55,0.7); background:linear-gradient(145deg, #ffffff, #fdfbf7);">
+                <div class="timeline-card-body">
+                  <div class="timeline-card-info">
+                    <span class="timeline-badge" style="background:#eaf2f8; color:#1a4f8b; font-weight:700;">Sunday, Dec 13 • Reception</span>
+                    <h4 class="timeline-event-title">Wedding Reception</h4>
+                    <p class="timeline-time"><i class="fa-regular fa-clock"></i> 12:00 PM (Noon)</p>
+                    <p class="timeline-desc">A joyous luncheon celebration &amp; grand reception feast with family &amp; loved ones.</p>
+                  </div>
+                </div>
+                <div class="timeline-palette-row">
+                  <span class="timeline-palette-theme" style="color:#1a4f8b;"><i class="fa-solid fa-location-dot"></i> Chemist Conventions, Vizianagaram</span>
+                  <a href="https://maps.app.goo.gl/VmzhpoNEAuxF4Kvh9?g_st=iwb" target="_blank" rel="noopener noreferrer" class="timeline-story-link" style="color:#1a4f8b; border-color:rgba(26,79,139,0.3); background:rgba(26,79,139,0.08);">
+                    <i class="fa-solid fa-diamond-turn-right"></i> Maps
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: VENUE & GOOGLE MAPS -->
+        <section class="section-venue">
+          <div class="section-header">
+            <i class="fa-solid fa-map-location-dot section-icon"></i>
+            <h2 class="script-title">Wedding Venues</h2>
+            <div class="divider-ornament">
+              <span></span><i>❦</i><span></span>
+            </div>
+          </div>
+
+          <!-- Venue 1: Marriage Venue (Muhurtham) -->
+          <div class="venue-card" style="margin-bottom: 24px;">
+            <div style="display:inline-block; background:#fbf0d8; color:#8c6d23; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:1px; padding:3px 10px; border-radius:12px; text-transform:uppercase; margin-bottom:8px;">
+              <i class="fa-solid fa-ring"></i> Marriage &amp; Muhurtham Venue
+            </div>
+            <h3 class="venue-name">VARALAKSHMI NIVAS</h3>
+            <p class="venue-address">
+              <i class="fa-solid fa-location-pin"></i> KVR Estates, Gollalapeta,<br>
+              Vizianagaram, Andhra Pradesh - 535002
+            </p>
+            <p style="font-size:12px; color:#8c7546; margin-top:4px; font-weight:600;">
+              Mehendi • Haldi • Sangeet &amp; Engagement • Wedding (Dec 9 – 12)
+            </p>
+
+            <!-- Location QR Code for Varalakshmi Nivas -->
+            <div style="margin:16px auto; text-align:center;">
+              <img src="assets/venue_qr.png" alt="Marriage Venue QR Code" style="width:115px; height:115px; border-radius:12px; border:2px solid #c5a059; padding:4px; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,0.1);">
+              <p style="font-family:'Montserrat',sans-serif; font-size:11px; color:#7d6a4c; margin-top:6px; letter-spacing:1px; font-weight:600;">SCAN FOR MARRIAGE VENUE</p>
+            </div>
+
+            <a 
+              href="https://www.google.com/maps/search/?api=1&query=Varalakshmi+Nivas+KVR+Estates+Gollalapeta+Vizianagaram" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="maps-btn">
+              <i class="fa-solid fa-diamond-turn-right"></i> Open Marriage Venue Maps
+            </a>
+          </div>
+
+          <!-- Venue 2: Reception Venue -->
+          <div class="venue-card" style="border: 1.5px solid rgba(212,175,55,0.65); background: linear-gradient(145deg, #ffffff, #fdfbf7);">
+            <div style="display:inline-block; background:#eaf2f8; color:#1a4f8b; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:1px; padding:3px 10px; border-radius:12px; text-transform:uppercase; margin-bottom:8px;">
+              <i class="fa-solid fa-champagne-glasses"></i> Reception Venue • Sunday, Dec 13
+            </div>
+            <h3 class="venue-name" style="color:#1a3a5c;">CHEMIST CONVENTIONS</h3>
+            <p class="venue-address">
+              <i class="fa-solid fa-location-pin"></i> 499J+XVP, Sai Baba Nagar, K.L.Puram,<br>
+              Siriyalapeta, Vizianagaram, Andhra Pradesh - 535003
+            </p>
+            <p style="font-size:12px; color:#1a4f8b; margin-top:4px; font-weight:600;">
+              Wedding Reception • Sunday, December 13, 2026 • 12:00 PM (Noon)
+            </p>
+
+            <div style="margin-top:16px;"></div>
+
+            <a 
+              href="https://maps.app.goo.gl/VmzhpoNEAuxF4Kvh9?g_st=iwb" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="maps-btn"
+              style="background: linear-gradient(135deg, #1a4f8b, #0c2b50); color:#fff; border: 1px solid rgba(255,255,255,0.4);">
+              <i class="fa-solid fa-diamond-turn-right"></i> Open Reception Venue Maps
+            </a>
+          </div>
+        </section>
+
+        <!-- SECTION: FAMILY CONTACT DETAILS -->
+        <section class="section-contacts" style="padding: 10px 15px 25px; text-align: center;">
+          <div class="card-paper-container" style="background:#ffffff; border-radius:20px; border:1px solid rgba(197,160,89,0.4); padding:24px 18px; box-shadow:0 8px 25px rgba(0,0,0,0.05); max-width:380px; margin:0 auto;">
+            <div style="font-size:26px; margin-bottom:4px;">📞</div>
+            <h3 style="font-family:'Playfair Display',serif; font-size:1.25rem; color:#2c2419; margin-bottom:4px;">Contact Details</h3>
+            <p style="font-size:0.75rem; color:#8c7546; letter-spacing:1.5px; text-transform:uppercase; font-family:'Montserrat',sans-serif; font-weight:600; margin-bottom:16px;">We are delighted to assist you</p>
+            
+            <div style="display:flex; flex-direction:column; gap:12px; text-align:left;">
+              <!-- Groom's Side Contact -->
+              <div style="background:#fcfaf5; border:1px solid rgba(197,160,89,0.3); border-radius:12px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between;">
+                <div>
+                  <span style="font-size:10px; font-weight:700; color:#8c7546; letter-spacing:1px; text-transform:uppercase; display:block;">From Groom Side</span>
+                  <a href="tel:8897711006" style="font-family:'Montserrat',sans-serif; font-size:15px; font-weight:700; color:#2c2419; text-decoration:none;">8897711006</a>
+                </div>
+                <a href="tel:8897711006" style="background:linear-gradient(135deg, #d4af37, #aa7c1e); color:#1a140b; border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 3px 8px rgba(0,0,0,0.15);" title="Call Groom Side">
+                  <i class="fa-solid fa-phone" style="font-size:13px;"></i>
+                </a>
+              </div>
+
+              <!-- Bride's Side Contact -->
+              <div style="background:#fcfaf5; border:1px solid rgba(197,160,89,0.3); border-radius:12px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between;">
+                <div>
+                  <span style="font-size:10px; font-weight:700; color:#8c7546; letter-spacing:1px; text-transform:uppercase; display:block;">From Bride Side</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:2px;">
+                    <a href="tel:9440576023" style="font-family:'Montserrat',sans-serif; font-size:14px; font-weight:700; color:#2c2419; text-decoration:none;">9440576023</a>
+                    <span style="color:#d5c49b;">•</span>
+                    <a href="tel:8008460645" style="font-family:'Montserrat',sans-serif; font-size:14px; font-weight:700; color:#2c2419; text-decoration:none;">8008460645</a>
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <a href="tel:9440576023" style="background:linear-gradient(135deg, #d4af37, #aa7c1e); color:#1a140b; border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 3px 8px rgba(0,0,0,0.15);" title="Call 9440576023">
+                    <i class="fa-solid fa-phone" style="font-size:13px;"></i>
+                  </a>
+                  <a href="tel:8008460645" style="background:linear-gradient(135deg, #d4af37, #aa7c1e); color:#1a140b; border-radius:50%; width:36px; height:36px; display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 3px 8px rgba(0,0,0,0.15);" title="Call 8008460645">
+                    <i class="fa-solid fa-phone" style="font-size:13px;"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 12: FOOTER BLESSING -->
+        <footer class="section-footer">
+          <div class="footer-rings">💍</div>
+          <h3 class="footer-couple">Munna &amp; Shreya</h3>
+          <p class="footer-tagline">Beginning of Forever • December 11 – 13, 2026</p>
+          <p class="footer-place">Wedding: Varalakshmi Nivas • Reception: Chemist Conventions<br>Vizianagaram, Andhra Pradesh</p>
+          <div class="footer-credit">With Love &amp; Gratitude from the Challa &amp; Singh Families</div>
+        </footer>
+
+      </main>
+
+      <!-- Persistent Bottom Bar -->
+      <nav class="bottom-action-bar">
+        <button class="nav-action-btn" id="quickSaveDateBtn">
+          <i class="fa-regular fa-calendar-plus"></i>
+          <span>Save Date</span>
+        </button>
+        <button class="nav-action-btn primary-nav" id="quickVenueBtn">
+          <i class="fa-solid fa-location-arrow"></i>
+          <span>Directions</span>
+        </button>
+        <button class="nav-action-btn" id="quickShareBtn">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Share</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- Audio Element (Romantic Soundtrack) -->
+  <audio id="weddingAudio" loop preload="auto">
+    <source src="assets/audio.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Video Player Modal for Mobile & Web -->
+  <div class="video-modal-backdrop" id="videoModal">
+    <div class="video-modal-dialog">
+      <button class="video-modal-close" id="closeVideoModalBtn" aria-label="Close Video">✕</button>
+      <div class="video-player-container">
+        <video id="weddingVideoPlayer" controls playsinline preload="metadata">
+          <source src="Wedding_Invitation_Munna_Shreya.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="video-modal-footer">
+        <a href="Wedding_Invitation_Munna_Shreya.mp4" download class="video-dl-btn">
+          <i class="fa-solid fa-download"></i> Download Video
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Colour Story Lightbox Modal (From PDF) -->
+  <div class="colour-story-modal-backdrop" id="colourStoryModal" onclick="closeColourStory(event)">
+    <div class="colour-story-dialog" onclick="event.stopPropagation()">
+      <button class="colour-story-close" onclick="closeColourStory()" aria-label="Close">✕</button>
+      <img id="colourStoryModalImg" src="assets/event_mehendi.jpg" alt="Event Colour Story" class="colour-story-img">
+      <div style="padding:14px; text-align:center; background:#fdfaf3; border-bottom-left-radius:18px; border-bottom-right-radius:18px;">
+        <p id="colourStoryModalTitle" style="font-family:'Playfair Display',serif; font-size:16px; font-weight:700; color:#33291d; margin-bottom:4px;">Mehendi • The Colour Story</p>
+        <p id="colourStoryModalDesc" style="font-size:12px; color:#685842; font-family:'Montserrat',sans-serif;">Please dress within the celebration color palette.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

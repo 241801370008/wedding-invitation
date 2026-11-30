@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Wedding Invitation on Mobile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top, #1f2d22 0%, #111a13 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: #eddab3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+    }
+    .container {
+      max-width: 640px;
+      width: 100%;
+      background: rgba(26, 38, 28, 0.95);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .monogram-badge {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 16px;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+    }
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: #f7e7c4;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #c5a059;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+    .tabs-wrapper {
+      display: flex;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 14px;
+      background: transparent;
+      border: none;
+      color: #c9b996;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #d4af37, #996e1d);
+      color: #1a140b;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    
+    .qr-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      display: inline-block;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      border: 3px solid #c5a059;
+    }
+    .qr-card img {
+      width: 200px;
+      height: 200px;
+      display: block;
+    }
+    .url-box {
+      background: rgba(14, 22, 16, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .url-text {
+      font-family: monospace;
+      font-size: 16px;
+      color: #ffe9b5;
+      font-weight: 700;
+      word-break: break-all;
+    }
+    .copy-btn {
+      background: linear-gradient(135deg, #d4af37, #aa7c1e);
+      color: #1a140b;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { opacity: 0.9; }
+    
+    .instruction-steps {
+      text-align: left;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #ded1b8;
+      border-left: 3px solid #d4af37;
+      margin-bottom: 18px;
+    }
+    .instruction-steps ol {
+      margin-left: 20px;
+    }
+    .instruction-steps li {
+      margin-bottom: 8px;
+    }
+    .public-host-banner {
+      background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(153,110,29,0.05));
+      border: 1px dashed rgba(212,175,55,0.45);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .public-host-banner h4 {
+      color: #f7e7c4;
+      font-size: 15px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: 12px;
+      box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img src="assets/sm_wax_seal.png" alt="Royal MS Seal" class="monogram-badge">
+    <h1 class="title">Munna &amp; Shreya's Wedding Invitation</h1>
+    <p class="subtitle">Mobile Link &amp; Sharing Portal</p>
+
+    <!-- Tabs -->
+    <div class="tabs-wrapper">
+      <button class="tab-btn active" onclick="switchTab('wifiTab', this)">
+        <i class="fa-solid fa-wifi"></i> Instant Wi-Fi Link
+      </button>
+      <button class="tab-btn" onclick="switchTab('publicTab', this)">
+        <i class="fa-solid fa-globe"></i> Share Anywhere (WhatsApp)
+      </button>
+    </div>
+
+    <!-- TAB 1: LOCAL WI-FI LINK -->
+    <div class="tab-content active" id="wifiTab">
+      <p style="font-size:13px; margin-bottom:16px; color:#d6c7a8;">
+        Scan this QR code with your mobile camera or type the link into your phone's browser:
+      </p>
+
+      <div class="qr-card">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http://172.16.44.134:8080" onerror="this.src='assets/phone_connect_qr.png'" alt="Scan QR to open on mobile">
+      </div>
+
+      <div class="url-box">
+        <span class="url-text" id="wifiUrl">http://172.16.44.134:8080</span>
+        <button class="copy-btn" onclick="copyLink('wifiUrl')">
+          <i class="fa-regular fa-copy"></i> Copy
+        </button>
+      </div>
+
+      <div class="instruction-steps">
+        <ol>
+          <li>Ensure your mobile phone is on the <strong>same Wi-Fi network</strong> as this computer.</li>
+          <li>Make sure the server is running by double-clicking <strong>start_server.bat</strong> in this folder.</li>
+          <li>Open the link or scan the QR code above with your mobile camera.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- TAB 2: PUBLIC WORLDWIDE LINK -->
+    <div class="tab-content" id="publicTab">
+      <div class="public-host-banner">
+        <h4><i class="fa-solid fa-rocket" style="color:#d4af37;"></i> Create a Free Permanent Link (Works Anywhere 24/7)</h4>
+        <p style="margin-bottom:10px;">
+          To send the invitation to relatives on <strong>WhatsApp</strong> so anyone can open it on mobile data without needing your PC on:
+        </p>
+        <ol style="margin-left:20px; margin-bottom:14px;">
+          <li>Go to free hosting at <strong style="color:#ffe9b5;">app.netlify.com/drop</strong></li>
+          <li>Drag and drop this entire <strong style="color:#ffe9b5;">invitation</strong> folder directly onto that web page.</li>
+          <li>In 10 seconds, you get a free permanent link (e.g. <code>https://munna-shreya.netlify.app</code>).</li>
+        </ol>
+        <a href="https://app.netlify.com/drop" target="_blank" class="action-btn">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Open Netlify Drop &amp; Upload
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function copyLink(id) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Link copied to clipboard: ' + text);
+      });
+    }
+  </script>
+</body>
+</html>

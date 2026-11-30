@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+<style>
+  body {
+    margin: 0; padding: 30px;
+    background: #141f17;
+    font-family: 'Montserrat', sans-serif;
+    color: #eddab3;
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+  }
+  .card-row {
+    display: flex; gap: 30px; justify-content: center;
+  }
+  .preview-card {
+    background: #1b271e;
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    width: 320px;
+  }
+  .seal-img {
+    width: 240px;
+    height: 240px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 24px rgba(0,0,0,0.6));
+  }
+</style>
+</head>
+<body>
+  <h2>New MS Monogram Seal Preview</h2>
+  <div class="card-row">
+    <div class="preview-card" style="background:#1b271e;">
+      <h4>On Sage Green Envelope</h4>
+      <img src="assets/sm_wax_seal.png" class="seal-img">
+    </div>
+    <div class="preview-card" style="background:#4a151b;">
+      <h4>On Burgundy Envelope</h4>
+      <img src="assets/sm_wax_seal.png" class="seal-img">
+    </div>
+  </div>
+</body>
+</html>
